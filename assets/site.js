@@ -96,3 +96,34 @@ if (list) {
   if (location.hash === "#search") query.focus({ preventScroll: true });
 }
 
+
+if (!motion.matches) {
+  document.documentElement.classList.add("has-scroll-progress");
+  let queued = false;
+  function showScrollProgress() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    document.documentElement.style.setProperty("--scroll-progress", max > 0 ? Math.min(1, scrollY / max) : 0);
+    queued = false;
+  }
+  function queueScrollProgress() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(showScrollProgress);
+  }
+  addEventListener("scroll", queueScrollProgress, { passive: true });
+  addEventListener("resize", queueScrollProgress, { passive: true });
+  queueScrollProgress();
+
+  const productHero = document.querySelector(".hero-art");
+  if (productHero && matchMedia("(pointer:fine)").matches) {
+    productHero.addEventListener("pointermove", event => {
+      const area = productHero.getBoundingClientRect();
+      productHero.style.setProperty("--light-x", (37 + 45*(event.clientX - area.left)/area.width) + "%");
+      productHero.style.setProperty("--light-y", (24 + 44*(event.clientY - area.top)/area.height) + "%");
+    });
+    productHero.addEventListener("pointerleave", () => {
+      productHero.style.removeProperty("--light-x");
+      productHero.style.removeProperty("--light-y");
+    });
+  }
+}
