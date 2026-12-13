@@ -21,7 +21,7 @@ function buildQr(updateLocation = false) {
   const tinted = model.value !== "vilgas-sunscreen-invisible";
   for (const label of productLabels) label.textContent = option.textContent;
   productImage.src = tinted ? "../assets/vilgas-tinted-pack.webp" : "../assets/vilgas-pack.webp";
-  productImage.alt = tinted ? "تصویر کاتالوگ دو رنگ ضدآفتاب ولگاس" : "بسته‌بندی ضدآفتاب بی‌رنگ ولگاس";
+  productImage.alt = tinted ? "تصویر کاتالوگ دو رنگ ضدآفتاب ویلگاس" : "بسته‌بندی ضدآفتاب بی‌رنگ ویلگاس";
   modelInfo.href = option.dataset.href;
 
   if (!webPage) {
@@ -53,10 +53,10 @@ function buildQr(updateLocation = false) {
   }
 }
 
-function download(url, extension) {
+function download(url, extension, product) {
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = model.value + "-qr." + extension;
+  anchor.download = product + "-qr." + extension;
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
@@ -66,8 +66,9 @@ function download(url, extension) {
 for (const button of saveButtons) {
   button.addEventListener("click", () => {
     if (!code) return;
+    const product = model.value;
     if (button.dataset.qrSave === "svg") {
-      download(URL.createObjectURL(new Blob([svgText], { type: "image/svg+xml" })), "svg");
+      download(URL.createObjectURL(new Blob([svgText], { type: "image/svg+xml" })), "svg", product);
       return;
     }
     const modules = code.getModuleCount();
@@ -85,7 +86,7 @@ for (const button of saveButtons) {
       }
     }
     canvas.toBlob(blob => {
-      if (blob) download(URL.createObjectURL(blob), "png");
+      if (blob) download(URL.createObjectURL(blob), "png", product);
     }, "image/png");
   });
 }
