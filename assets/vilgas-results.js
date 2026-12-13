@@ -1,0 +1,1 @@
+const vilgasResults = Object.freeze({});
